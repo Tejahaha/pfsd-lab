@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><title>Cache & Session</title>
+<style>body{font-family:Arial;margin:30px}.box{border:1px solid #ddd;padding:15px;border-radius:6px;margin:15px 0}
+input{padding:7px;margin:3px}button{padding:8px 16px;background:#00838F;color:#fff;border:none;cursor:pointer}
+a{color:#00838F}.label{font-weight:bold}</style></head>
+<body><h2>Cache & Session Demo</h2>
+
+<div class="box"><h3>Session Info</h3>
+<p><span class="label">Page Visits:</span> {{ visits }}</p>
+{% if student %}<p><span class="label">Student:</span> {{student.name}} ({{student.roll}})</p>{% endif %}
+<form method="POST" action="/set-session/">{% csrf_token %}
+<input name="name" placeholder="Name">
+<input name="roll" placeholder="Roll No">
+<button>Set Session</button>
+</form>
+<a href="/clear-session/"><button style="background:#e53935;margin-top:8px">Clear Session</button></a>
+</div>
+
+<div class="box"><h3>Cache Info</h3>
+<p><span class="label">Cached Time:</span> {{ cached_time }}</p>
+<p><span class="label">Status:</span> {{ cache_status }} (30s TTL)</p>
+</div>
+</body></html>

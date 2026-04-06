@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><title>Result</title>
+<style>body{font-family:Arial;text-align:center;margin-top:80px}
+.card{display:inline-block;padding:40px;border:1px solid #ddd;border-radius:8px;background:#E3F2FD}
+.score{font-size:48px;color:#1565C0;font-weight:bold}
+a{color:#1565C0;text-decoration:none}</style></head>
+<body><div class="card">
+<h2>Quiz Result</h2>
+<div class="score">{{ score }}/{{ total }}</div>
+<p>Percentage: {{ pct }}%</p>
+<p>{% if pct >= 80 %}Excellent!{% elif pct >= 60 %}Good{% else %}Keep Practicing{% endif %}</p>
+<a href="/">Retake Quiz</a></div></body></html>

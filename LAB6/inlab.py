@@ -1,0 +1,10 @@
+t=(10,20,30,20,10)
+print("Tuple:",t)
+print("count 20:",t.count(20))
+print("index 30:",t.index(30))
+a,b,c,d,e=t
+print("Unpacked:",a,b,c,d,e)
+t2=t+(40,50)
+print("Concat:",t2)
+print("Slice:",t2[1:4])
+print("Min/Max:",min(t),max(t))

@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><title>Survey</title>
+<style>body{font-family:Arial;margin:30px}input,textarea,select{width:100%;padding:7px;margin:4px 0;box-sizing:border-box}
+button{padding:9px 20px;background:#7B1FA2;color:#fff;border:none;cursor:pointer}
+.msg{color:green}a{color:#7B1FA2}</style></head>
+<body><h2>Feedback Survey</h2>
+{% if msg %}<p class="msg">{{ msg }}</p>{% endif %}
+<form method="POST">{% csrf_token %}
+<input name="name" placeholder="Your Name" required>
+{% for field in "teaching,content,facilities,overall"|split:"," %}{% endfor %}
+<label>Teaching Quality</label>
+<select name="teaching" required>{% for i in "1,2,3,4,5"|split:"," %}<option value="{{i}}">{{i}}</option>{% endfor %}</select>
+<label>Course Content</label>
+<select name="content" required>{% for i in "1,2,3,4,5"|split:"," %}<option value="{{i}}">{{i}}</option>{% endfor %}</select>
+<label>Facilities</label>
+<select name="facilities" required>{% for i in "1,2,3,4,5"|split:"," %}<option value="{{i}}">{{i}}</option>{% endfor %}</select>
+<label>Overall</label>
+<select name="overall" required>{% for i in "1,2,3,4,5"|split:"," %}<option value="{{i}}">{{i}}</option>{% endfor %}</select>
+<textarea name="comment" placeholder="Comments (optional)" rows="3"></textarea>
+<button>Submit</button></form>
+<br><a href="/analysis/">View Analysis</a></body></html>

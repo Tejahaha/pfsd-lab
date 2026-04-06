@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><title>Survey Analysis</title>
+<style>body{font-family:Arial;margin:30px}table{border-collapse:collapse}
+th,td{border:1px solid #ccc;padding:8px;min-width:120px}th{background:#7B1FA2;color:#fff}
+a{color:#7B1FA2}</style></head>
+<body><h2>Survey Analysis ({{ total }} responses)</h2>
+<h3>Average Ratings</h3>
+<table><tr><th>Category</th><th>Average</th></tr>
+<tr><td>Teaching</td><td>{{ data.avg_teaching|floatformat:2 }}</td></tr>
+<tr><td>Content</td><td>{{ data.avg_content|floatformat:2 }}</td></tr>
+<tr><td>Facilities</td><td>{{ data.avg_facilities|floatformat:2 }}</td></tr>
+<tr><td>Overall</td><td>{{ data.avg_overall|floatformat:2 }}</td></tr>
+</table>
+<h3>Overall Rating Distribution</h3>
+<table><tr><th>Rating</th><th>Count</th></tr>
+{% for r,c in dist.items %}<tr><td>{{ r }}★</td><td>{{ c }}</td></tr>{% endfor %}
+</table>
+<br><a href="/">Back to Survey</a></body></html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><title>Send Mail</title>
+<style>body{font-family:Arial;display:flex;justify-content:center;margin-top:60px}
+.box{width:380px;padding:30px;border:1px solid #ddd;border-radius:8px}
+input,textarea{width:100%;padding:8px;margin:5px 0;box-sizing:border-box}
+button{padding:9px 20px;background:#0288D1;color:#fff;border:none;cursor:pointer}
+.msg{color:green}.err{color:red}</style></head>
+<body><div class="box"><h2>Send Email</h2>
+{% if msg %}<p class="msg">{{ msg }}</p>{% endif %}
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<form method="POST">{% csrf_token %}
+<input name="to" placeholder="Recipient email" type="email" required>
+<input name="subject" placeholder="Subject" required>
+<textarea name="body" placeholder="Message body" rows="5" required></textarea>
+<button>Send</button>
+</form></div></body></html>

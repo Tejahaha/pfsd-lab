@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><title>Quiz</title>
+<style>body{font-family:Arial;margin:30px}.q{margin:15px 0;padding:15px;border:1px solid #ddd;border-radius:6px}
+button{padding:10px 24px;background:#1565C0;color:#fff;border:none;cursor:pointer;margin-top:10px}</style></head>
+<body><h2>Quiz</h2>
+<form method="POST">{% csrf_token %}
+{% for q in questions %}
+<div class="q"><p><b>{{ forloop.counter }}. {{ q.text }}</b></p>
+<label><input type="radio" name="q{{q.id}}" value="a" required> {{q.opt_a}}</label><br>
+<label><input type="radio" name="q{{q.id}}" value="b"> {{q.opt_b}}</label><br>
+<label><input type="radio" name="q{{q.id}}" value="c"> {{q.opt_c}}</label><br>
+<label><input type="radio" name="q{{q.id}}" value="d"> {{q.opt_d}}</label>
+</div>{% endfor %}
+<button type="submit">Submit</button></form></body></html>

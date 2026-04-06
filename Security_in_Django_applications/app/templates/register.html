@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><title>Security Demo - Register</title>
+<style>body{font-family:Arial;display:flex;justify-content:center;margin-top:60px}
+.box{width:340px;padding:28px;border:1px solid #ddd;border-radius:8px}
+input{width:100%;padding:8px;margin:5px 0;box-sizing:border-box}
+button{width:100%;padding:10px;background:#B71C1C;color:#fff;border:none;cursor:pointer}
+.err{color:red;font-size:13px}.msg{color:green;font-size:13px}
+a{color:#B71C1C}ul{font-size:12px;color:#555}</style></head>
+<body><div class="box">
+<h2>Security Demo — Register</h2>
+<ul>
+<li>Input validated with regex</li>
+<li>Password hashed with PBKDF2 (Django default)</li>
+<li>CSRF token on all forms</li>
+</ul>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+{% if msg %}<p class="msg">{{ msg }}<br><a href="/login/">Login now</a></p>{% endif %}
+<form method="POST">{% csrf_token %}
+<input name="username" placeholder="Username (3-20 chars, alphanumeric)" required>
+<input name="password" type="password" placeholder="Password (min 8 chars)" required>
+<button>Register</button>
+</form>
+<p><a href="/csrf-demo/">CSRF Demo</a></p>
+</div></body></html>

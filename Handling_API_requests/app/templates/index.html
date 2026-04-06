@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><title>Weather App</title>
+<style>body{font-family:Arial;text-align:center;margin-top:60px}
+input{padding:8px;width:220px}button{padding:8px 16px;background:#2196F3;color:#fff;border:none;cursor:pointer}
+.card{display:inline-block;background:#e3f2fd;padding:20px;border-radius:8px;margin-top:20px;min-width:250px}
+.err{color:red}</style></head>
+<body><h2>Weather App</h2>
+<form method="POST">{% csrf_token %}
+<input name="city" placeholder="Enter city" required>
+<button>Search</button></form>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+{% if weather %}<div class="card">
+<h3>{{ weather.city }}</h3>
+<p>{{ weather.temp }}°C &mdash; {{ weather.desc }}</p>
+<p>Humidity: {{ weather.humidity }}% &nbsp;|&nbsp; Wind: {{ weather.wind }} m/s</p>
+</div>{% endif %}
+</body></html>

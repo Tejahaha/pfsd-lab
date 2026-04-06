@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><title>Dashboard</title>
+<style>body{font-family:Arial;text-align:center;margin-top:80px}
+.card{display:inline-block;padding:30px 50px;border:1px solid #ddd;border-radius:8px}
+a{color:#B71C1C}button{padding:8px 20px;background:#B71C1C;color:#fff;border:none;cursor:pointer}</style></head>
+<body><div class="card">
+<h2>Welcome, {{ user }}!</h2>
+<p>You are logged in. This page is protected by a custom <code>@login_required_demo</code> guard.</p>
+<p>Try visiting <a href="/dashboard/">/dashboard/</a> after <a href="/logout/">logging out</a> — you'll be redirected.</p>
+<a href="/logout/"><button>Logout</button></a>
+</div></body></html>

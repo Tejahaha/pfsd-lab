@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><title>Feedback Form</title>
+<style>body{font-family:Arial;margin:30px}input,textarea,select{width:100%;padding:7px;margin:4px 0;box-sizing:border-box}
+button{padding:9px 20px;background:#388E3C;color:#fff;border:none;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:20px}th,td{border:1px solid #ccc;padding:7px}th{background:#388E3C;color:#fff}
+.msg{color:green}</style></head>
+<body><h2>Feedback Form</h2>
+{% if msg %}<p class="msg">{{ msg }}</p>{% endif %}
+<form method="POST">{% csrf_token %}
+<input name="name" placeholder="Name" required>
+<input name="email" placeholder="Email" type="email" required>
+<input name="subject" placeholder="Subject" required>
+<textarea name="message" placeholder="Message" rows="3" required></textarea>
+<select name="rating"><option value="">Rating</option>{% for i in "12345" %}<option value="{{i}}">{{i}} Star</option>{% endfor %}</select>
+<button>Submit</button></form>
+{% if feedbacks %}
+<h3>All Feedback</h3>
+<table><tr><th>Name</th><th>Subject</th><th>Rating</th><th>Date</th></tr>
+{% for f in feedbacks %}<tr><td>{{f.name}}</td><td>{{f.subject}}</td><td>{{f.rating}}★</td><td>{{f.created_at|date:"d M Y"}}</td></tr>
+{% endfor %}</table>{% endif %}
+</body></html>

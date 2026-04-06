@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><title>KL Student Portal</title>
+<style>body{font-family:Arial;margin:30px}table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:8px}th{background:#BF360C;color:#fff}
+a{color:#BF360C;text-decoration:none}input{padding:7px}button{padding:7px 14px;background:#BF360C;color:#fff;border:none;cursor:pointer}</style></head>
+<body><h2>KL Student Portal</h2>
+<form style="margin-bottom:12px">
+<input name="q" value="{{q}}" placeholder="Search name/roll"> <button>Search</button>
+<a href="/add/" style="margin-left:10px"><button type="button">+ Add</button></a>
+</form>
+<table><tr><th>Name</th><th>Roll</th><th>Dept</th><th>Year</th><th>GPA</th><th>Email</th><th>Actions</th></tr>
+{% for s in students %}<tr>
+<td>{{s.name}}</td><td>{{s.roll}}</td><td>{{s.dept}}</td><td>{{s.year}}</td>
+<td>{{s.gpa}}</td><td>{{s.email}}</td>
+<td><a href="/edit/{{s.pk}}/">Edit</a> | <a href="/delete/{{s.pk}}/" onclick="return confirm('Delete?')">Del</a></td>
+</tr>{% empty %}<tr><td colspan="7" style="text-align:center">No students found</td></tr>{% endfor %}
+</table></body></html>
